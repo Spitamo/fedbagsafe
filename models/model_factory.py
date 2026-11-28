@@ -1,9 +1,14 @@
 import os
+from pathlib import Path
+from urllib.request import urlopen
 
 import torch
+from tqdm import tqdm
 
 from models.cifar_resnet import CIFARResNet
 from models.resnet9 import ResNet9
+
+RELEASE_BASE_URL = "https://github.com/Spitamo/fedbagsafe/releases/download/v1.0.0"
 
 
 class ModelFactory:
@@ -37,6 +42,34 @@ class ModelFactory:
             raise ValueError(f"Unknown model: {model_name}")
 
     @staticmethod
+    def _download_checkpoint(filename: str, destination: Path):
+        """auto-download checkpoint from github Release assets"""
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        url = f"{RELEASE_BASE_URL}/{filename}"
+        temp_path = destination.with_suffix(destination.suffix + ".part")
+
+        try:
+            with urlopen(url) as response:
+                total_size = int(response.headers.get("Content-Length", 0))
+                with open(temp_path, "wb") as f, tqdm(
+                    total=total_size or None,
+                    unit="B",
+                    unit_scale=True,
+                    unit_divisor=1024,
+                    desc=f"Downloading {filename}",
+                ) as progress:
+                    while chunk := response.read(1024 * 1024):
+                        f.write(chunk)
+                        progress.update(len(chunk))
+            temp_path.replace(destination)
+        except Exception as e:
+            temp_path.unlink(missing_ok=True)
+            raise FileNotFoundError(
+                f"Failed to download checkpoint from {url}. "
+                f"Ensure v1.0.0 release assets are uploaded."
+            ) from e
+
+    @staticmethod
     def load_pretrained_model(
         model_name: str,
         dataset_mode: str,
@@ -50,8 +83,15 @@ class ModelFactory:
             checkpoint_dir
         )
 
-        if not checkpoint_path or not os.path.exists(checkpoint_path):
-            raise FileNotFoundError(f"Checkpoint not found at {checkpoint_path}")
+        if not checkpoint_path:
+            raise ValueError(f"No checkpoint configured for dataset: {dataset_mode}")
+
+        # Download from github Release if missing or if it is an unpulled Git LFS pointer (<1KB)
+        if not os.path.exists(checkpoint_path) or os.path.getsize(checkpoint_path) < 2048:
+            checkpoint_name = ModelFactory.CHECKPOINT_PATHS[dataset_mode]
+            target_path = Path(checkpoint_dir) / checkpoint_name
+            ModelFactory._download_checkpoint(checkpoint_name, target_path)
+            checkpoint_path = str(target_path)
 
         if checkpoint_path.endswith('.ckpt'):
             if dataset_mode == 'femnist':
