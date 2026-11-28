@@ -15,7 +15,7 @@ class ModelFactory:
     """factory for creating and loading models"""
 
     CHECKPOINT_PATHS = {  # noqa: RUF012
-        'femnist': 'femnist-stable-epoch=05-val_acc=0.67.ckpt',
+        'femnist': 'femnist-stable-epoch.05-val_acc.0.67.ckpt',
         'fashionmnist': 'fashionmnist1.ckpt',
         'cifar100': 'cifar100.ckpt',
         'cifar10': 'cifar10.pth'
