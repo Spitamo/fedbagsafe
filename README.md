@@ -148,7 +148,7 @@ cd fedbagsafe
 Requires Python 3.8+.
 
 ```bash
-pip install torch torchvision pytorch-lightning numpy pyyaml
+pip install -r requirements.txt
 ```
 
 ### 3. Optional: Install TenSEAL for homomorphic encryption

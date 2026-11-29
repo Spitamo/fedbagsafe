@@ -3,7 +3,7 @@ type: software
 message: "If you use this software, please cite it as below."
 title: "FedBagSafe: Official PyTorch Framework for Byzantine-Robust and Privacy-Preserving Personalized Federated Learning"
 version: "1.0.0"
-date-released: "2026-11-23"
+date-released: "2026-11-29"
 abstract: >-
   FedBagSafe is an open-source PyTorch framework created and maintained by
   Seyed Saeed Razavi for Byzantine-robust, privacy-preserving, and personalized
