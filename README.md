@@ -19,6 +19,9 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License">
   </a>
+  <a href="https://doi.org/10.5281/zenodo.24650737">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24650737.svg" alt="Zenodo DOI">
+  </a>
 </p>
 
 **FedBagSafe** is an open-source PyTorch framework for **Byzantine-robust and privacy-aware personalized federated learning (FL)** under non-IID data. It combines bagging, client-side model selection, and fail-safe rollback to defend against malicious updates. Optional homomorphic encryption enhances privacy. Across four benchmarks, it outperforms six baselines and reduces attack success by 92.5%. This is the official implementation of the [*Computers and Electrical Engineering*](https://doi.org/10.1016/j.compeleceng.2026.111669) article, building on the design of [**LightFedSelect** (Razavi et al., IEEE ICCKE 2025)](https://doi.org/10.1109/ICCKE68588.2025.11273877).
