@@ -22,11 +22,16 @@
   <a href="https://doi.org/10.5281/zenodo.24650737">
     <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24650737.svg" alt="Zenodo DOI">
   </a>
+  <a href="https://dev.to/spitamo/from-lightfedselect-to-fedbagsafe-engineering-byzantine-robust-pytorch-federated-learning-with-35mc">
+    <img src="https://img.shields.io/badge/DEV.to-Technical%20Deep--Dive-0A0A0A?style=flat&logo=devdotto&logoColor=white" alt="DEV.to Technical Deep-Dive">
+  </a>
 </p>
 
 **FedBagSafe** is an open-source PyTorch framework for **Byzantine-robust and privacy-aware personalized federated learning (FL)** under non-IID data. It combines bagging, client-side model selection, and fail-safe rollback to defend against malicious updates. Optional homomorphic encryption enhances privacy. Across four benchmarks, it outperforms six baselines and reduces attack success by 92.5%. This is the official implementation of the [*Computers and Electrical Engineering*](https://doi.org/10.1016/j.compeleceng.2026.111669) article, building on the design of [**LightFedSelect** (Razavi et al., IEEE ICCKE 2025)](https://doi.org/10.1109/ICCKE68588.2025.11273877).
 
 > **Paper:** [FedBagSafe: Bagged adaptive selection and fail-safe aggregation for robust, privacy-preserving, and personalized Federated Learning](https://doi.org/10.1016/j.compeleceng.2026.111669) (*Computers and Electrical Engineering*, Elsevier, Vol. 141, 111669, 2027)
+>
+> **Engineering Deep-Dive:** [From LightFedSelect to FedBagSafe: Engineering Byzantine-Robust PyTorch Federated Learning with CKKS Encryption](https://dev.to/spitamo/from-lightfedselect-to-fedbagsafe-engineering-byzantine-robust-pytorch-federated-learning-with-35mc) *(Architecture & systems walkthrough on DEV.to)*
 
 ---
 

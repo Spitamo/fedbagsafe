@@ -2,18 +2,23 @@ cff-version: 1.2.0
 type: software
 message: "If you use this software, please cite it as below."
 title: "FedBagSafe: Official PyTorch Framework for Byzantine-Robust and Privacy-Preserving Personalized Federated Learning"
-version: "1.0.0"
+version: "v1.0.1"
+doi: "10.5281/zenodo.24650738"
 date-released: "2026-11-29"
 abstract: >-
-  FedBagSafe is an open-source PyTorch framework created and maintained by
-  Seyed Saeed Razavi for Byzantine-robust, privacy-preserving, and personalized
-  federated learning under non-IID data. It is the official implementation of
-  the FedBagSafe article in Computers and Electrical Engineering, which builds
-  on the design of LightFedSelect (Razavi et al., IEEE ICCKE 2025, DOI:
-  10.1109/ICCKE68588.2025.11273877). The framework provides server-side bagged
+  FedBagSafe is an open-source, modular PyTorch research
+  framework and adversarial simulation testbed created and maintained by Seyed
+  Saeed Razavi (GitHub: @Spitamo) for Byzantine-robust, privacy-preserving, and
+  personalized federated learning under non-IID data distributions. It serves
+  as the official software implementation of the FedBagSafe journal article
+  published in Computers and Electrical Engineering (Elsevier, Vol. 141, 2027,
+  Article 111669; DOI: 10.1016/j.compeleceng.2026.111669), building on the
+  design of LightFedSelect (Razavi et al., IEEE ICCKE 2025; DOI:
+  10.1109/ICCKE68588.2025.11273877). The codebase provides config-driven,
+  reproducible experiments for head-only local fine-tuning, server-side bagged
   multi-aggregation, client-side accuracy-over-loss selection, adaptive
-  fail-safe rollback, and optional TenSEAL CKKS homomorphic encryption across
-  CIFAR-10, CIFAR-100, FashionMNIST, and FEMNIST.
+  fail-safe rollback, and optional 128-bit TenSEAL CKKS homomorphic encryption
+  across FashionMNIST, CIFAR-10, FEMNIST, and CIFAR-100.
 authors:
   - family-names: "Razavi"
     given-names: "Seyed Saeed"
@@ -21,7 +26,14 @@ authors:
     orcid: "https://orcid.org/0009-0001-1675-5358"
     alias: "Spitamo"
 repository-code: "https://github.com/Spitamo/fedbagsafe"
-url: "https://github.com/Spitamo/fedbagsafe"
+url: "https://doi.org/10.5281/zenodo.24650738"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24650738"
+    description: "Version-specific Zenodo DOI for v1.0.1"
+  - type: doi
+    value: "10.5281/zenodo.24650737"
+    description: "Concept Zenodo DOI representing all versions"
 license: MIT
 keywords:
   - FedBagSafe
