@@ -246,4 +246,4 @@ If you use **FedBagSafe** or this codebase in your research, please cite the *Co
 
 For questions regarding the implementation or reproducing the experiments, please open an issue or contact the maintainer, Seyed Saeed Razavi, at `razavi.saeed@outlook.com`.
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+The source code in this repository is licensed under the MIT License—see the [LICENSE](LICENSE) file for details. Documentation figures from the accompanying *Computers and Electrical Engineering* article ([DOI: 10.1016/j.compeleceng.2026.111669](https://doi.org/10.1016/j.compeleceng.2026.111669)) are excluded from the MIT License.
